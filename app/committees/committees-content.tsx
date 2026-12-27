@@ -1,16 +1,13 @@
 import { redirect } from "next/navigation";
-import { CommitteeList } from "@/components/committees/committee-list";
-import { Card, CardContent } from "@/components/ui/card";
+import { CommitteeTable } from "@/components/committees/committee-table";
 import { getCommittees } from "@/lib/committees/sheet";
 import { createClient } from "@/lib/supabase/server";
 
 function Notice({ children }: { children: React.ReactNode }) {
   return (
-    <Card>
-      <CardContent className="p-6 text-sm text-muted-foreground">
-        {children}
-      </CardContent>
-    </Card>
+    <section>
+      <p>{children}</p>
+    </section>
   );
 }
 
@@ -45,5 +42,5 @@ export async function CommitteesContent() {
   if (groups.length === 0) {
     return <Notice>No committees were found in the sheet.</Notice>;
   }
-  return <CommitteeList groups={groups} />;
+  return <CommitteeTable groups={groups} />;
 }
