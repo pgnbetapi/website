@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { CommitteeTable } from "@/components/committees/committee-table";
+import { CommitteeBrowser } from "@/components/committees/committee-browser";
 import { getCommittees } from "@/lib/committees/sheet";
 import { createClient } from "@/lib/supabase/server";
 
@@ -42,5 +42,5 @@ export async function CommitteesContent() {
   if (groups.length === 0) {
     return <Notice>No committees were found in the sheet.</Notice>;
   }
-  return <CommitteeTable groups={groups} />;
+  return <CommitteeBrowser groups={groups} />;
 }

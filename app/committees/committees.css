@@ -21,13 +21,82 @@
   }
 
   /* The committee list: one table, laid out like the Google Sheet. */
+  /* Toolbar on top, table below. The table panel is as tall as its rows but
+     never taller than the screen, so it scrolls inside itself instead of the
+     page, and a short result list leaves no empty space at the bottom.
+     76px = top bar, 60px = the content area's top and bottom margins. */
+  & .browser {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    max-height: calc(100dvh - 76px - 60px);
+  }
+  & .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+  & .toolbar .search {
+    position: relative;
+    flex: 1 1 240px;
+    max-width: 380px;
+  }
+  & .toolbar .search svg {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    width: 16px;
+    transform: translateY(-50%);
+    color: #756666;
+    pointer-events: none;
+  }
+  & .toolbar input,
+  & .toolbar select {
+    height: 40px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: white;
+    padding: 0 12px;
+    font: inherit;
+    font-weight: 400;
+    color: inherit;
+  }
+  & .toolbar input {
+    width: 100%;
+    padding-left: 36px;
+  }
+  & .toolbar select {
+    max-width: 100%;
+  }
+  & .toolbar input:focus,
+  & .toolbar select:focus {
+    outline: none;
+    border-color: var(--red);
+    box-shadow: 0 0 0 3px #f9ebed;
+  }
+  & .toolbar .clear {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 13px;
+    color: var(--red);
+  }
+  & .toolbar .clear svg {
+    width: 14px;
+  }
+  & .toolbar .clear:hover {
+    text-decoration: underline;
+  }
   & .sheet {
+    flex: 0 1 auto; /* natural height, shrinks (and scrolls) when too tall */
     padding: 0;
-    /* Fixed height: the table scrolls inside the panel, not the whole page.
-       76px = top bar, 60px = the content area's top and bottom margins. */
-    height: calc(100dvh - 76px - 60px);
-    min-height: 320px;
+    min-height: 0;
     overflow: auto;
+  }
+  & .sheet .none {
+    padding: 28px;
+    text-align: center;
   }
   & .sheet table {
     width: 100%;
@@ -100,8 +169,12 @@
 @media (max-width: 950px) {
   /* Narrow screens scroll the table sideways instead of squashing it.
      55px = top bar, 32px = content margins. */
-  .portal .sheet {
-    height: calc(100dvh - 55px - 32px);
+  .portal .browser {
+    max-height: calc(100dvh - 55px - 32px);
+    gap: 16px;
+  }
+  .portal .toolbar .search {
+    max-width: none;
   }
   .portal .sheet table {
     min-width: 760px;
