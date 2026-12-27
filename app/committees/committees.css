@@ -26,6 +26,7 @@
      page, and a short result list leaves no empty space at the bottom.
      76px = top bar, 60px = the content area's top and bottom margins. */
   & .browser {
+    min-width: 0; /* let the grid shrink it instead of widening the page */
     display: flex;
     flex-direction: column;
     gap: 22px;
@@ -89,6 +90,7 @@
     text-decoration: underline;
   }
   & .sheet {
+    min-width: 0;
     flex: 0 1 auto; /* natural height, shrinks (and scrolls) when too tall */
     padding: 0;
     min-height: 0;
@@ -176,7 +178,10 @@
   .portal .toolbar .search {
     max-width: none;
   }
-  .portal .sheet table {
-    min-width: 760px;
+  /* One line per row; the panel scrolls sideways when it doesn't fit. */
+  .portal .sheet td,
+  .portal .sheet tr.group th,
+  .portal .sheet tr.committee th {
+    white-space: nowrap;
   }
 }
