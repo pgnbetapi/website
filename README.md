@@ -35,3 +35,14 @@ Website for Phi Gamma Nu, built with Next.js and Supabase.
    ```
 
 5. Open [http://localhost:3000](http://localhost:3000). You should see the starter page. Sign up at `/auth/sign-up` to confirm the Supabase connection works.
+
+## Committee sheet (Google Sheets)
+
+The `/committees` page reads the committee sheet through a read-only Google service account. The key stays on the server.
+
+1. In Google Cloud, enable the **Google Sheets API** and create a service account with a JSON key.
+2. Share the committee sheet with the service account's email as **Viewer**.
+3. Add these to `.env.local` (see `.env.example` for the format): `GOOGLE_SERVICE_ACCOUNT_EMAIL`, `GOOGLE_PRIVATE_KEY`, `COMMITTEE_SHEET_ID`, `COMMITTEE_SHEET_RANGE`.
+4. Restart `npm run dev`, sign in, and open `/committees`.
+
+Never commit the key file or put these values in a `NEXT_PUBLIC_` variable. In Vercel, add the same four variables under Project Settings → Environment Variables.
